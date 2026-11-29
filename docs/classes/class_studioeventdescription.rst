@@ -33,9 +33,9 @@ Methods
    +---------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | int                       | :ref:`get_length<class_StudioEventDescription_method_get_length>`\ (\ handle\: int\ ) |static|                                                                     |
    +---------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | float                     | :ref:`get_max_distance<class_StudioEventDescription_method_get_max_distance>`\ (\ handle\: int\ ) |static|                                                         |
+   | float                     | :ref:`get_max_distance<class_StudioEventDescription_method_get_max_distance>`\ (\ handle\: int, include_overrides\: bool = false\ ) |static|                       |
    +---------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | float                     | :ref:`get_min_distance<class_StudioEventDescription_method_get_min_distance>`\ (\ handle\: int\ ) |static|                                                         |
+   | float                     | :ref:`get_min_distance<class_StudioEventDescription_method_get_min_distance>`\ (\ handle\: int, include_overrides\: bool = false\ ) |static|                       |
    +---------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
    | int                       | :ref:`get_parameter_description_count<class_StudioEventDescription_method_get_parameter_description_count>`\ (\ handle\: int\ ) |static|                           |
    +---------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -151,7 +151,7 @@ Retrieves the length of the timeline.
 
 .. rst-class:: classref-method
 
-float **get_max_distance**\ (\ handle\: int\ ) |static| :ref:`🔗<class_StudioEventDescription_method_get_max_distance>`
+float **get_max_distance**\ (\ handle\: int, include_overrides\: bool = false\ ) |static| :ref:`🔗<class_StudioEventDescription_method_get_max_distance>`
 
 Retrieves the maximum distances for 3D attenuation.
 
@@ -163,7 +163,7 @@ Retrieves the maximum distances for 3D attenuation.
 
 .. rst-class:: classref-method
 
-float **get_min_distance**\ (\ handle\: int\ ) |static| :ref:`🔗<class_StudioEventDescription_method_get_min_distance>`
+float **get_min_distance**\ (\ handle\: int, include_overrides\: bool = false\ ) |static| :ref:`🔗<class_StudioEventDescription_method_get_min_distance>`
 
 Retrieves the minimum distances for 3D attenuation.
 

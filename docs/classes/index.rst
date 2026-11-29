@@ -61,4 +61,3 @@ Variant types
 
     class_variant
     class_fmodeventaudiostream
-    class_fmodinstaller
