@@ -53,8 +53,8 @@ class StudioEventDescription : public Object
     static Variant get_user_property_by_index(Handle p_handle, int p_index);
     static Variant get_user_property(Handle p_handle, const String &p_name);
     static int get_length(Handle p_handle);
-    static float get_min_distance(Handle p_handle);
-    static float get_max_distance(Handle p_handle);
+    static float get_min_distance(Handle p_handle, bool p_include_override = false);
+    static float get_max_distance(Handle p_handle, bool p_include_override = false);
     static float get_sound_size(Handle p_handle);
 
     static bool is_snapshot(Handle p_handle);
