@@ -1,4 +1,5 @@
 #include "event_description.h"
+#include "core/class_db.hpp"
 #include "fmod_common.h"
 #include "fmod_defs.h"
 #include "fmod_enums.h"
@@ -21,7 +22,7 @@ FmodGodot::Studio::StudioEventDescription::Cache::Cache(FMOD_STUDIO_EVENTDESCRIP
     FMOD_Studio_EventDescription_IsStream(p_description, &isStream);
     FMOD_Studio_EventDescription_GetLength(p_description, &lengthMS);
 
-    FMOD_Studio_EventDescription_GetMinMaxDistance(p_description, &min, &max);
+    FMOD_Studio_EventDescription_GetMinMaxDistance(p_description, &min, &max, false);
     is3d = is3D;
     doppler_enabled = isDopplerEnabled;
     stream = isStream;
@@ -85,8 +86,8 @@ void FmodGodot::Studio::StudioEventDescription::_bind_methods()
     BIND_STATIC_METHOD(get_user_property_by_index, "handle", "index");
     BIND_STATIC_METHOD(get_user_property, "handle", "name");
     BIND_STATIC_METHOD(get_length, "handle");
-    BIND_STATIC_METHOD(get_min_distance, "handle");
-    BIND_STATIC_METHOD(get_max_distance, "handle");
+    BIND_STATIC_METHOD_WITH_DEF(get_min_distance, ARGS("handle", "include_overrides"), DEFVAL(false));
+    BIND_STATIC_METHOD_WITH_DEF(get_max_distance, ARGS("handle", "include_overrides"), DEFVAL(false));
     BIND_STATIC_METHOD(get_sound_size, "handle");
     BIND_STATIC_METHOD(is_snapshot, "handle");
     BIND_STATIC_METHOD(is_oneshot, "handle");
@@ -202,16 +203,18 @@ int FmodGodot::Studio::StudioEventDescription::get_length(Handle p_handle)
     FMOD_Studio_EventDescription_GetLength((FMOD_STUDIO_EVENTDESCRIPTION *)p_handle, &length);
     return length;
 }
-float FmodGodot::Studio::StudioEventDescription::get_min_distance(Handle p_handle)
+float FmodGodot::Studio::StudioEventDescription::get_min_distance(Handle p_handle, bool p_include_override)
 {
     float min;
-    FMOD_Studio_EventDescription_GetMinMaxDistance((FMOD_STUDIO_EVENTDESCRIPTION *)p_handle, &min, nullptr);
+    FMOD_Studio_EventDescription_GetMinMaxDistance((FMOD_STUDIO_EVENTDESCRIPTION *)p_handle, &min, nullptr,
+                                                   p_include_override);
     return min;
 }
-float FmodGodot::Studio::StudioEventDescription::get_max_distance(Handle p_handle)
+float FmodGodot::Studio::StudioEventDescription::get_max_distance(Handle p_handle, bool p_include_override)
 {
     float max;
-    FMOD_Studio_EventDescription_GetMinMaxDistance((FMOD_STUDIO_EVENTDESCRIPTION *)p_handle, nullptr, &max);
+    FMOD_Studio_EventDescription_GetMinMaxDistance((FMOD_STUDIO_EVENTDESCRIPTION *)p_handle, nullptr, &max,
+                                                   p_include_override);
     return max;
 }
 float FmodGodot::Studio::StudioEventDescription::get_sound_size(Handle p_handle)

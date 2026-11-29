@@ -46,6 +46,7 @@
 		<method name="get_max_distance" qualifiers="static">
 			<return type="float" />
 			<param index="0" name="handle" type="int" />
+			<param index="1" name="include_overrides" type="bool" default="false" />
 			<description>
 				Retrieves the maximum distances for 3D attenuation.
 			</description>
@@ -53,6 +54,7 @@
 		<method name="get_min_distance" qualifiers="static">
 			<return type="float" />
 			<param index="0" name="handle" type="int" />
+			<param index="1" name="include_overrides" type="bool" default="false" />
 			<description>
 				Retrieves the minimum distances for 3D attenuation.
 			</description>
