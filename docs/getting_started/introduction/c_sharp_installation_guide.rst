@@ -20,7 +20,7 @@ somewhere in your project directory.
 
 It is necessary to replace FMOD.VERSION.dll and FMOD.Studio.STUDIO_VERSION.dll
 constants to use the proper fmod library version. Which will be found in fmod.cs
-and fmod_studio.cs. ".so.14" will change depending on what so file you are using.
+and fmod_studio.cs. ".so.15" will change depending on what so file you are using.
 snippets below
 
 .. code-block::
@@ -35,7 +35,7 @@ snippets below
         public const string logging = "";
     #endif
     #if GODOT_LINUXBSD
-        public const string dll = $"fmod{logging}.so.14";
+        public const string dll = $"fmod{logging}.so.15";
     #else
         public const string dll = "fmod{logging}";
     #endif
@@ -51,7 +51,7 @@ snippets below
         public const string logging = "";
     #endif
     #if GODOT_LINUXBSD
-        public const string dll = $"fmodstudio{logging}.so.14";
+        public const string dll = $"fmodstudio{logging}.so.15";
     #else
         public const string dll = $"fmodstudio{logging};
     #endif
