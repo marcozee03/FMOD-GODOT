@@ -42,6 +42,13 @@ Ref<AudioStreamPlayback> FmodEventAudioStream::_instantiate_playback() const
 }
 double FmodGodot::FmodEventAudioStream::_get_length() const
 {
+#ifdef TOOLS_ENABLED
+    if (Engine::get_singleton()->is_editor_hint())
+    {
+        auto event = FmodEditorInterface::get_singleton()->get_cache()->get_event(event_guid);
+        return max(1, event.lengthMS) / 1000.0;
+    }
+#endif
     int length;
     FMOD_Studio_EventDescription_GetLength(_get_event_description(), &length);
     length = max(1, length);
