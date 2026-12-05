@@ -71,7 +71,15 @@ struct ParameterCache
     {
         PropertyInfo info;
         info.name = "parameters/" + String(p_parameter.name);
-        info.usage = PropertyUsageFlags::PROPERTY_USAGE_DEFAULT;
+        if (info.usage &
+            (FMOD_STUDIO_PARAMETER_READONLY | FMOD_STUDIO_PARAMETER_GLOBAL | FMOD_STUDIO_PARAMETER_AUTOMATIC))
+        {
+            info.usage = PropertyUsageFlags::PROPERTY_USAGE_READ_ONLY;
+        }
+        else
+        {
+            info.usage = PropertyUsageFlags::PROPERTY_USAGE_DEFAULT;
+        }
         if ((p_parameter.flags & (FMOD_STUDIO_PARAMETER_LABELED | FMOD_STUDIO_PARAMETER_DISCRETE)) ==
             (FMOD_STUDIO_PARAMETER_LABELED | FMOD_STUDIO_PARAMETER_DISCRETE))
         {
