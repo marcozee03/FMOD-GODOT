@@ -22,9 +22,9 @@ linux.editor.x86_64 = "bin/linux/x86_64/libFmodGodot.editor.so"
 linux.debug.x86_64 = "bin/linux/x86_64/libFmodGodot.template_debug.so"
 linux.release.x86_64 = "bin/linux/x86_64/libFmodGodot.template_release.so"
 
-;macos.editor = "bin/macos/libFmodGodot.editor.framework"
-;macos.debug  = "bin/macos/libFmodGodot.template_debug.framework"
-;macos.release  = "bin/macos/libFmodGodot.template_release.framework"
+macos.editor = "bin/macos/universal/libFmodGodot.editor.dylib"
+macos.debug  = "bin/macos/universal/libFmodGodot.template_debug.dylib"
+macos.release  = "bin/macos/universal/libFmodGodot.template_release.dylib"
 
 android.editor.x86_64 = "bin/android/x86_64/libFmodGodot.editor.so"
 android.debug.x86_64 = "bin/android/x86_64/libFmodGodot.template_debug.so"
