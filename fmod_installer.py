@@ -89,7 +89,7 @@ def download_version(version: str, token: str, target_platform: str):
         print("Failed to get download")
         exit(ERR_DOWNLOAD)
     # Next request a download link using the token!
-    response = requests.get(downloadlink, headers={"Authorization": f"Bearer {token}"})
+    response = requests.get(downloadlink, headers={"Authorization": f"FMOD {token}"})
     if response.status_code < 200 and response.status_code >= 300:
         logging.error("Failed to get download link")
         exit(ERR_DOWNLOAD)
