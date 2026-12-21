@@ -133,9 +133,10 @@ func get_download_link(version: String, platform: String):
 
 func get_so_number(fmod_directory: DirAccess) -> int:
 	var files = DirAccess.get_files_at(
-		fmod_directory.get_current_dir().path_join(get_downloaded_filename()).path_join(
-			"api/core/lib/x86_64"
-		)
+		fmod_directory
+		.get_current_dir()
+		.path_join(get_downloaded_filename())
+		.path_join("api/core/lib/x86_64")
 	)
 	var regex: RegEx = RegEx.new()
 	regex.compile(r"\.so\.([\d]+)\.?\d*")
@@ -154,7 +155,7 @@ func download_version(version: String, token: String, target_platform: String) -
 		fail("Could not decide what file to download \"Unsupported Platform?\"")
 		return false
 	# Next request a download link using the token!
-	var response = await httpget(downloadlink, ["Authorization: Bearer %s" % token])
+	var response = await httpget(downloadlink, ["Authorization: FMOD %s" % token])
 	if response.code != HTTPClient.RESPONSE_OK:
 		fail("Failed to get Download link")
 		return false
@@ -307,4 +308,4 @@ func _submit() -> void:
 	var success = await download()
 	if success:
 		await install_cs()
-	on_hide()
+		on_hide()
