@@ -31,7 +31,7 @@ Help(opts.GenerateHelpText(localEnv))
 
 verify_godot_cpp();
 
-env = SConscript("godot-cpp/SConstruct", {"env": localEnv.Clone()})
+env = SConscript("godot-cpp/SConstruct", {"api_version":4.8, "env": localEnv.Clone()})
 # To make includes less verbose
 
 def logging_suffix() -> str:
