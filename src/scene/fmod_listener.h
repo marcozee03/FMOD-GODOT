@@ -1,4 +1,5 @@
 #pragma once
+#include "classes/engine.hpp"
 #include "classes/global_constants.hpp"
 #include "classes/node.hpp"
 #include "core/math.hpp"
@@ -132,6 +133,12 @@ void FmodListener<Derived, NodeType, RigidBody>::_notification(int p_what)
         unparent();
     }
     case Node::NOTIFICATION_PHYSICS_PROCESS:
+#if TOOLS_ENABLED
+        if (Engine::get_singleton()->is_editor_hint())
+        {
+            break;
+        }
+#endif
         if (is_attached_to_parent())
         {
             switch (_parent_type)
