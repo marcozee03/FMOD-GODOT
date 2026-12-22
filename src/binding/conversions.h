@@ -110,7 +110,7 @@ constexpr FMOD_3D_ATTRIBUTES to_3d_attributes(const Transform3D &p_transform, co
 }
 constexpr FMOD_3D_ATTRIBUTES to_3d_attributes(godot::Vector3 p_pos)
 {
-    FMOD_3D_ATTRIBUTES attributes;
+    FMOD_3D_ATTRIBUTES attributes{};
     attributes.forward = {0, 0, -1};
     attributes.up = {0, 1, 0};
     attributes.position = to_fmod_vector(p_pos);
@@ -121,7 +121,7 @@ FMOD_3D_ATTRIBUTES to_3d_attributes(Node3D *p_node);
 FMOD_3D_ATTRIBUTES to_3d_attributes(RigidBody3D *p_rigidbody);
 constexpr FMOD_3D_ATTRIBUTES to_3d_attributes(godot::Vector2 p_pos)
 {
-    FMOD_3D_ATTRIBUTES attributes;
+    FMOD_3D_ATTRIBUTES attributes{};
     attributes.forward = {0, 0, -1};
     attributes.up = {0, 1, 0};
     attributes.position = to_fmod_vector(p_pos);
@@ -135,7 +135,7 @@ constexpr Transform3D to_transform3d(const FMOD_3D_ATTRIBUTES &p_attr)
     const Vector3 position = FmodGodot::to_godot_vector(p_attr.position);
     const Vector3 up = FmodGodot::to_godot_vector(p_attr.up);
     const Vector3 forward = FmodGodot::to_godot_vector(p_attr.forward);
-    return Transform3D(cross(up, forward), up, forward, position);
+    return Transform3D(cross(up, -forward), up, -forward, position);
 }
 constexpr FMOD_RESULT godot_file_error_to_fmod_file_error(Error p_err)
 {

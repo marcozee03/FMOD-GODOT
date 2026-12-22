@@ -44,7 +44,7 @@ FMOD_3D_ATTRIBUTES to_3d_attributes(RigidBody3D *p_rigidbody)
 
 FMOD_3D_ATTRIBUTES to_3d_attributes(Node2D *p_node)
 {
-    FMOD_3D_ATTRIBUTES attributes;
+    FMOD_3D_ATTRIBUTES attributes{};
     attributes.position = to_fmod_vector(p_node->get_global_position());
     attributes.forward = to_fmod_vector(p_node->get_global_transform().columns[0].normalized());
     attributes.up = to_fmod_vector(p_node->get_global_transform().columns[1].normalized());
@@ -52,7 +52,7 @@ FMOD_3D_ATTRIBUTES to_3d_attributes(Node2D *p_node)
 }
 FMOD_3D_ATTRIBUTES to_3d_attributes(RigidBody2D *p_rigidbody)
 {
-    FMOD_3D_ATTRIBUTES attributes;
+    FMOD_3D_ATTRIBUTES attributes{};
     attributes.position = to_fmod_vector(p_rigidbody->get_global_position());
     attributes.forward = to_fmod_vector(p_rigidbody->get_global_transform().columns[0].normalized());
     attributes.up = to_fmod_vector(p_rigidbody->get_global_transform().columns[1].normalized());
