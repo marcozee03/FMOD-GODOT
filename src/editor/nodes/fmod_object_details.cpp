@@ -3,6 +3,7 @@
 #include "classes/control.hpp"
 #include "classes/editor_inspector.hpp"
 #include "classes/node.hpp"
+#include "conversions.h"
 #include "core/memory.hpp"
 #include "fmod_editor_interface.h"
 #include "variant/callable_method_pointer.hpp"

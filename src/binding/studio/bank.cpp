@@ -1,4 +1,5 @@
 #include "bank.h"
+#include "conversions.h"
 #include "event_description.h"
 #include "fmod_defs.h"
 #include "fmod_enums.h"
