@@ -2,6 +2,7 @@
 #include "classes/engine_debugger.hpp"
 #include "classes/global_constants.hpp"
 #include "classes/resource_loader.hpp"
+#include "conversions.h"
 #include "core/defs.hpp"
 #include "core/error_macros.hpp"
 #include "core/object.hpp"
@@ -275,7 +276,7 @@ FMOD_RESULT FmodAudioServer::init(const InitSettings &p_settings)
     FMOD_ERR_FAIL_RETERR(FMOD_Studio_System_SetUserData(studio_system, this))
 
     FMOD_ERR_FAIL_RETERR_MSG(FMOD_Studio_System_Initialize(studio_system, p_settings.virtual_channels, studio_init,
-                                                           FMOD_INIT_NORMAL & FMOD_INIT_3D_RIGHTHANDED, nullptr),
+                                                           FMOD_INIT_NORMAL | FMOD_INIT_3D_RIGHTHANDED, nullptr),
                              "Failed to initialized Fmod Studio System");
     initialized = true;
 
@@ -293,6 +294,11 @@ FMOD_RESULT FmodAudioServer::init(const InitSettings &p_settings)
         FMOD_System_LoadPlugin(core_system, String(plugin_file).utf8().ptr(), &handle,
                                /*Priority*/ plugins[plugin_file]);
     }
+#ifdef TOOLS_ENABLED
+    // sets the listener orientation for previewer to be oriented correctly
+    FMOD_3D_ATTRIBUTES attr = to_3d_attributes(Transform3D());
+    FMOD_Studio_System_SetListenerAttributes(studio_system, 0, &attr, nullptr);
+#endif
     return FMOD_OK;
 }
 
@@ -476,11 +482,11 @@ void FmodAudioServer::_bind_methods()
     BIND_ENUM_CONSTANT(InitSettings::LIVE_UPDATE_DISABLED);
     BIND_ENUM_CONSTANT(InitSettings::LIVE_UPDATE_ENABLED);
     BIND_ENUM_CONSTANT(InitSettings::LIVE_UPDATE_DEV_ONLY);
-    ClassDB ::bind_static_method(get_class_static(), D_METHOD("get_version_number"), &self_type ::_get_version_number);
-    ClassDB ::bind_method(D_METHOD("get_core"), &self_type ::_get_core);
-    ClassDB ::bind_method(D_METHOD("get_studio"), &self_type ::_get_studio);
-    ClassDB ::bind_method(D_METHOD("create_instance", "guid"), &self_type ::_create_instance);
-    ClassDB ::bind_method(D_METHOD("create_instance_by_path", "path"), &self_type ::_create_instance_by_path);
+    ClassDB::bind_static_method(get_class_static(), D_METHOD("get_version_number"), &self_type::_get_version_number);
+    ClassDB::bind_method(D_METHOD("get_core"), &self_type::_get_core);
+    ClassDB::bind_method(D_METHOD("get_studio"), &self_type::_get_studio);
+    ClassDB::bind_method(D_METHOD("create_instance", "guid"), &self_type::_create_instance);
+    ClassDB::bind_method(D_METHOD("create_instance_by_path", "path"), &self_type::_create_instance_by_path);
 
     BIND_METHOD(unload_banks);
     BIND_BOOL_PROPERTY(muted);
@@ -516,23 +522,23 @@ void FmodAudioServer::_bind_methods()
     BIND_STATIC_METHOD(get_singleton);
     BIND_METHOD(any_sample_data_loading);
 
-    ClassDB ::bind_method(D_METHOD("attach_instance_to_node3d", "node", "event", "non_rigid_body_velocity"),
-                          &self_type::_attach_instance_to_node3d, (false));
-    ClassDB ::bind_method(D_METHOD("attach_instance_to_node2d", "node", "event", "non_rigid_body_velocity"),
-                          &self_type::_attach_instance_to_node2d, (false));
-    ClassDB ::bind_method(D_METHOD("attach_instance_to_rigid_body2d", "rigid_body", "event"),
-                          &self_type::_attach_instance_to_rigid_body2d);
-    ClassDB ::bind_method(D_METHOD("attach_instance_to_rigid_body3d", "rigid_body", "event"),
-                          &self_type::_attach_instance_to_rigid_body3d);
-    ClassDB ::bind_method(D_METHOD("detach_instance", "handle"), &self_type ::_detach_instance);
+    ClassDB::bind_method(D_METHOD("attach_instance_to_node3d", "node", "event", "non_rigid_body_velocity"),
+                         &self_type::_attach_instance_to_node3d, (false));
+    ClassDB::bind_method(D_METHOD("attach_instance_to_node2d", "node", "event", "non_rigid_body_velocity"),
+                         &self_type::_attach_instance_to_node2d, (false));
+    ClassDB::bind_method(D_METHOD("attach_instance_to_rigid_body2d", "rigid_body", "event"),
+                         &self_type::_attach_instance_to_rigid_body2d);
+    ClassDB::bind_method(D_METHOD("attach_instance_to_rigid_body3d", "rigid_body", "event"),
+                         &self_type::_attach_instance_to_rigid_body3d);
+    ClassDB::bind_method(D_METHOD("detach_instance", "handle"), &self_type::_detach_instance);
 
     BIND_METHOD_OL_C(_get_event_description, "get_event_description", ARGS("id"), Handle, const Vector4i &);
     BIND_METHOD_OL_C(_get_event_description, "get_event_description_by_path", ARGS("path"), Handle, const String &);
-    ClassDB ::bind_method(D_METHOD("get_bus", "guid"), &self_type ::_get_bus);
-    ClassDB ::bind_method(D_METHOD("get_vca", "guid"), &self_type ::_get_vca);
+    ClassDB::bind_method(D_METHOD("get_bus", "guid"), &self_type::_get_bus);
+    ClassDB::bind_method(D_METHOD("get_vca", "guid"), &self_type::_get_vca);
 
-    ClassDB ::bind_method(D_METHOD("get_bus_by_path", "path"), &self_type ::_get_bus_by_path);
-    ClassDB ::bind_method(D_METHOD("get_vca_by_path", "path"), &self_type ::_get_vca_by_path);
+    ClassDB::bind_method(D_METHOD("get_bus_by_path", "path"), &self_type::_get_bus_by_path);
+    ClassDB::bind_method(D_METHOD("get_vca_by_path", "path"), &self_type::_get_vca_by_path);
 
     BIND_METHOD(path_to_guid, "path");
     BIND_METHOD(has_bank_loaded, "bank_name");
