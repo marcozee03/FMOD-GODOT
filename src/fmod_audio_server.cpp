@@ -921,7 +921,7 @@ extern "C"
     {
         FS->play_one_shot(p_guid, p_position);
     }
-    GDE_EXPORT void play_one_shot(const char *p_path, const Vector3 p_position = Vector3())
+    GDE_EXPORT void play_one_shot_by_path(const char *p_path, const Vector3 p_position = Vector3())
     {
         FS->play_one_shot(p_path, p_position);
     }
@@ -930,8 +930,8 @@ extern "C"
     {
         FS->play_one_shot_attached(p_guid, p_node, p_non_rigid_body_velocity);
     }
-    GDE_EXPORT void play_one_shot_3d_attached(const char *p_path, Node3D *p_node,
-                                              bool p_non_rigid_body_velocity = false)
+    GDE_EXPORT void play_one_shot_3d_attached_by_path(const char *p_path, Node3D *p_node,
+                                                      bool p_non_rigid_body_velocity = false)
     {
         FS->play_one_shot_attached(p_path, p_node, p_non_rigid_body_velocity);
     }
@@ -940,8 +940,8 @@ extern "C"
     {
         FS->play_one_shot_attached(p_guid, p_node, p_non_rigid_body_velocity);
     }
-    GDE_EXPORT void play_one_shot_2d_attached(const char *p_path, Node2D *p_node,
-                                              bool p_non_rigid_body_velocity = false)
+    GDE_EXPORT void play_one_shot_2d_attached_by_path(const char *p_path, Node2D *p_node,
+                                                      bool p_non_rigid_body_velocity = false)
     {
         FS->play_one_shot_attached(p_path, p_node, p_non_rigid_body_velocity);
     }
@@ -950,7 +950,7 @@ extern "C"
     {
         FS->play_one_shot_attached(p_guid, p_rigid_body3d);
     }
-    GDE_EXPORT void play_one_shot_rigid_body3d_attached(const char *p_path, RigidBody3D *p_rigid_body3d)
+    GDE_EXPORT void play_one_shot_rigid_body3d_attached_by_path(const char *p_path, RigidBody3D *p_rigid_body3d)
     {
         FS->play_one_shot_attached(p_path, p_rigid_body3d);
     }
@@ -958,7 +958,7 @@ extern "C"
     {
         FS->play_one_shot_attached(p_guid, p_rigid_body2d);
     }
-    GDE_EXPORT void play_one_shot_rigid_body2d_attached(const char *p_path, RigidBody2D *p_rigid_body2d)
+    GDE_EXPORT void play_one_shot_rigid_body2d_attached_by_path(const char *p_path, RigidBody2D *p_rigid_body2d)
     {
         FS->play_one_shot_attached(p_path, p_rigid_body2d);
     }
