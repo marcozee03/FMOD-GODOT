@@ -8,7 +8,7 @@ import platform
 from pathlib import Path
 from fmod_installer import get_os
 
-supported_platforms = ["linux", "windows"]
+supported_platforms = ["linux", "windows", "macos"]
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
 

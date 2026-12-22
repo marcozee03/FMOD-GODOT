@@ -9,11 +9,14 @@ import getpass
 import platform
 import shutil
 import subprocess
+import time
+
+from methods import print_error
 
 ERR_LOGIN = 1
 ERR_DOWNLOAD = 2
 ERR_SO_NUMBER = 3
-ERR_INSTALL = 4
+ERR_SETUP = 4
 ERR_UNSUPPORTED_OS = 5
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +26,15 @@ current_os = ""
 
 
 def get_token(username: str, password: str) -> str:
+    """
+    Get Authorization Token for accessing FMOD API
+    Args:
+        username: FMOD account username
+        password: FMOD account password
+
+    Returns: Authorization token
+
+    """
     response = requests.post(fmodlink, auth=(username, password))
     if response.status_code < 200 or response.status_code >= 300:
         logging.error("Failed to login")
@@ -32,6 +44,11 @@ def get_token(username: str, password: str) -> str:
 
 
 def list_versions(token: str):
+    """
+    List FMOD API versions available for download
+    Args:
+        token: Authorization token for FMOD web API
+    """
     json = requests.get(
         fmod_downloads_link, headers={"Authorization": f"FMOD {token}"}
     ).json()
@@ -45,11 +62,20 @@ def list_versions(token: str):
 
 
 def get_download_link(version: str, platform: str):
+    """
+    Returns download link for a specific platform
+    Args:
+        version: The FMOD API version to download
+        platform: The platform to download the FMOD API for
+
+    Returns:
+
+    """
     if platform == "linux":
         # linux
         return f"https://www.fmod.com/api-get-download-link?path=files/fmodstudio/api/Linux/&filename=fmodstudioapi{version}linux.tar.gz&user="
     elif platform == "macos":
-        # OS X
+        # MacOS
         return f"https://www.fmod.com/api-get-download-link?path=files/fmodstudio/api/Mac/&filename=fmodstudioapi{version}mac-installer.dmg&user="
     elif platform == "windows":
         # Windows...
@@ -68,7 +94,7 @@ def get_file_name(version: str, platform: str) -> str:
         return f"fmodstudioapi{version}linux.tar.gz"
     elif platform == "macos":
         # OS X
-        return f"fmodstudioapi{version}osx.dmg"
+        return f"fmodstudioapi{version}mac-installer.dmg"
     elif platform == "windows":
         # Windows...
         return f"fmodstudioapi{version}win-installer.exe"
@@ -203,6 +229,34 @@ def setup_windows(token: str, version: str):
         shutil.rmtree(os.path.join(lib_dst, "x86_64"))
     shutil.move(os.path.join(lib_dst, "x64"), os.path.join(lib_dst, "x86_64"))
 
+def mount_dmg(mount:str, dmg:str) -> bool:
+    os.makedirs(mount, exist_ok=True)
+    return subprocess.run(["hdiutil", "attach", "-readonly", "-nobrowse", "-mountpoint", mount, dmg]).returncode == 0;
+def unmount_dmg(mount:str):
+    subprocess.run(["hdiutil", "detach", mount])
+    try:
+        os.rmdir(mount)  # only removes an empty dir, so it's safe if still mounted
+    except FileNotFoundError:
+        pass
+
+def setup_macos(token: str, version: str):
+    download_version(version, token, "macos")
+    filename: str = get_file_name(version, "macos")
+    dmg_path: str = os.path.join(script_dir, filename);
+    mount_point: str = os.path.join(script_dir, "fmod_api%s" % time.strftime("%Y%m%d-%H%M%S"))
+    os.makedirs(mount_point, exist_ok=True)
+    if not mount_dmg(mount_point, dmg_path):
+        print_error("Failed to mount %s to %s" % (dmg_path, mount_point))
+        exit(ERR_SETUP)
+    base_path = os.path.join(mount_point, "FMOD Programmers API", "api")
+    copy_headers_and_libs(base_path=base_path, platform="macos")
+    unmount_dmg(mount_point)
+    os.remove(dmg_path)
+    lib_dir = os.path.join(script_dir, "libs", "macos")
+    os.makedirs(os.path.join(lib_dir, "universal"), exist_ok=True);
+    for file in os.listdir(lib_dir):
+        if file.endswith(".dylib"):
+            shutil.move(os.path.join(lib_dir, file), os.path.join(lib_dir, "universal", file))
 
 def main():
     parser = argparse.ArgumentParser(
@@ -270,6 +324,8 @@ def main():
                     setup_windows(token, version)
                 case "android":
                     setup_android(token, version)
+                case "macos":
+                    setup_macos(token, version)
                 case _:
                     print("Unsupported system %s" % platform.system())
                     exit(ERR_UNSUPPORTED_OS)

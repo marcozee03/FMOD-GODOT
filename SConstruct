@@ -62,7 +62,7 @@ def macos_config():
                 "-framework",
                 "Cocoa",
                 "-Wl,-undefined,dynamic_lookup",
-                "-rpath", "@loader_path/.."
+                "-rpath", "@loader_path/"
             ]
         )
 def ios_config():
