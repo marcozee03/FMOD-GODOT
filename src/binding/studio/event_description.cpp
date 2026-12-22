@@ -1,4 +1,5 @@
 #include "event_description.h"
+#include "conversions.h"
 #include "core/class_db.hpp"
 #include "fmod_common.h"
 #include "fmod_defs.h"

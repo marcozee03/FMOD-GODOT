@@ -461,6 +461,13 @@ void FmodEventEmitter<Derived, NodeType, RigidBody>::set_event(Vector4i p_event)
     }
     if (!validate_event_description())
     {
+#ifdef TOOLS_ENABLED
+        if (Engine::get_singleton()->is_editor_hint())
+        {
+            refresh_parameters();
+            this->notify_property_list_changed();
+        }
+#endif
         return;
     }
     refresh_parameters();
